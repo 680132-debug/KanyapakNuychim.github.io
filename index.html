@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>หญ้าพันธุ์บ้านป่าพะยอม</title>
+  <style>
+    body {margin:0;font-family:sans-serif;background:#f9fff9;color:#222}
+    header, footer {background:#228b22;color:#fff;padding:15px;text-align:center}
+    h1 {margin:0;font-size:1.8rem}
+    nav a {color:#fff;margin:0 8px;text-decoration:none;font-weight:bold}
+    .hero {padding:30px;text-align:center;background:#e6ffe6}
+    .hero h2 {margin:0 0 10px;font-size:1.5rem}
+    .hero p {margin:0;color:#444}
+    .controls {display:flex;justify-content:center;gap:10px;margin:20px 0;flex-wrap:wrap}
+    .controls input, .controls select {padding:8px 12px;border:1px solid #ccc;border-radius:6px}
+    .products {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:20px;max-width:1000px;margin:auto}
+    .card {background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+    .card img {width:100%;height:160px;object-fit:cover}
+    .card h3 {margin:10px;font-size:1.1rem}
+    .card p {margin:0 10px 10px;color:#666}
+    .card .price {font-weight:bold;color:#228b22;margin:0 10px 10px}
+    .card button {margin:10px;background:#228b22;color:#fff;border:none;padding:8px;border-radius:6px;cursor:pointer}
+    .cart {position:fixed;bottom:20px;right:20px;z-index:100}
+    .cart button {background:#228b22;color:#fff;border:none;border-radius:50%;width:60px;height:60px;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+    #cartPanel {position:fixed;right:20px;bottom:90px;width:320px;max-height:60vh;overflow:auto;background:#fff;border:1px solid #ccc;border-radius:10px;display:none;padding:10px;box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+    #cartPanel h3 {margin:0 0 10px}
+    #cartPanel table {width:100%;border-collapse:collapse}
+    #cartPanel th, #cartPanel td {padding:6px;border-bottom:1px solid #ddd;font-size:.9rem}
+    #cartPanel tfoot td {font-weight:bold}
+    #cartPanel button {margin-top:10px;padding:8px 12px;background:#228b22;color:#fff;border:none;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 หญ้าพันธุ์บ้านป่าพะยอม</h1>
+    <nav>
+      <a href="#products">สินค้า</a>
+      <a href="#about">เกี่ยวกับ</a>
+      <a href="#contact">ติดต่อ</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>ขายหญ้าพันธุ์สำหรับวัวชนและโคขุน</h2>
+    <p>สดใหม่ ราคายุติธรรม ส่งจริงถึงมือ</p>
+    <div class="controls">
+      <input type="text" id="search" placeholder="ค้นหาหญ้า...">
+      <select id="sort">
+        <option value="popular">แนะนำ</option>
+        <option value="priceAsc">ราคาต่ำ-สูง</option>
+        <option value="priceDesc">ราคาสูง-ต่ำ</option>
+      </select>
+    </div>
+  </section>
+
+  <section id="products" class="products"></section>
+
+  <div class="cart">
+    <button id="openCart">🛒</button>
+    <div id="cartPanel">
+      <h3>ตะกร้าสินค้า</h3>
+      <div id="empty">ยังไม่มีสินค้า</div>
+      <table id="cartTable" style="display:none">
+        <thead><tr><th>สินค้า</th><th>จำนวน</th><th>ราคา</th><th></th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td colspan="2">รวม</td><td id="total">0</td><td></td></tr></tfoot>
+      </table>
+      <button id="clear">ล้างตะกร้า</button>
+    </div>
+  </div>
+
+  <section id="about" style="padding:20px;max-width:800px;margin:auto">
+    <h2>เกี่ยวกับเรา</h2>
+    <p>หญ้าพันธุ์คุณภาพจากเกษตรกรชุมชนบ้านป่าพะยอม จังหวัดพัทลุง เราคัดสรรหญ้าที่เหมาะสำหรับวัวชนและโคขุน สดใหม่ทุกออเดอร์ ส่งจริงในพื้นที่และใกล้เคียง</p>
+  </section>
+
+  <section id="contact" style="padding:20px;max-width:800px;margin:auto">
+    <h2>ติดต่อเรา</h2>
+    <p>โทร: 09x-xxx-xxxx</p>
+    <p>LINE: @banpaphayomgrass</p>
+    <p>Facebook: หญ้าพันธุ์บ้านป่าพะยอม</p>
+  </section>
+
+  <footer>
+    © <span id="year"></span> หญ้าพันธุ์บ้านป่าพะยอม
+  </footer>
+
+  <script>
+    const products = [
+      {id:'napier', name:'หญ้าเนเปียร์', price:6, unit:'ต่อต้น', img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=800'},
+      {id:'ruzi', name:'หญ้ารูซี่', price:260, unit:'ต่อกก.', img:'https://images.unsplash.com/photo-1591969851515-e4c0f9a1a78d?q=80&w=800'},
+      {id:'pangola', name:'หญ้าแพงโกล่า', price:120, unit:'ต่อกก.', img:'https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=800'}
+    ];
+    const grid = document.getElementById('products');
+    const search = document.getElementById('search');
+    const sort = document.getElementById('sort');
+
+    function render(){
+      let list = [...products];
+      const q = search.value.toLowerCase();
+      if(q) list = list.filter(p=>p.name.toLowerCase().includes(q));
+      if(sort.value==='priceAsc') list.sort((a,b)=>a.price-b.price);
+      if(sort.value==='priceDesc') list.sort((a,b)=>b.price-a.price);
+      grid.innerHTML = list.map(p=>`
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>${p.unit}</p>
+          <div class="price">฿${p.price}</div>
+          <button onclick="add('${p.id}')">เพิ่ม</button>
+        </div>
+      `).join('');
+    }
+    search.addEventListener('input', render);
+    sort.addEventListener('change', render);
+
+    let cart = {};
+    function add(id){ cart[id]=(cart[id]||0)+1; update(); openCart(); }
+    function remove(id){ delete cart[id]; update(); }
+    function clearCart(){ cart={}; update(); }
+    function update(){
+      const lines=Object.entries(cart).map(([id,qty])=>{const p=products.find(x=>x.id===id);return{...p,qty}});
+      const tbody=document.querySelector('#cartTable tbody');
+      if(lines.length===0){
+        document.getElementById('empty').style.display='block';
+        document.getElementById('cartTable').style.display='none';
+      } else {
+        document.getElementById('empty').style.display='none';
+        document.getElementById('cartTable').style.display='table';
+      }
+      tbody.innerHTML = lines.map(l=>`<tr><td>${l.name}</td><td>${l.qty}</td><td>฿${l.price*l.qty}</td><td><button onclick=\"remove('${l.id}')\">ลบ</button></td></tr>`).join('');
+      document.getElementById('total').textContent='฿'+lines.reduce((a,b)=>a+b.price*b.qty,0);
+    }
+
+    const panel=document.getElementById('cartPanel');
+    document.getElementById('openCart').onclick=()=>{panel.style.display=panel.style.display==='block'?'none':'block'};
+    document.getElementById('clear').onclick=clearCart;
+
+    document.getElementById('year').textContent=new Date().getFullYear();
+    render(); update();
+  </script>
+</body>
+</html>
